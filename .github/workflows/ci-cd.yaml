@@ -1,5 +1,5 @@
 
-name: Wisecow CI - Build and Push Docker Image
+name: Wisecow CI/CD Pipeline
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-and-push:
-    name: Build and Push to Docker Hub
+    name: Build and Push Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -40,4 +40,28 @@ jobs:
           tags: |
             nupur2906/wisecow:latest
             nupur2906/wisecow:${{ github.sha }}
+
+  deploy-to-kubernetes:
+    name: Deploy to Minikube
+    needs: build-and-push
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, macOS, ARM64]
+
+    steps:
+      - name: Verify Kubernetes connection
+        run: kubectl get nodes
+
+      - name: Deploy updated Docker image
+        run: |
+          kubectl set image deployment/wisecow \
+            wisecow=nupur2906/wisecow:${{ github.sha }} \
+            -n wisecow
+
+      - name: Verify Kubernetes rollout
+        run: |
+          kubectl rollout status deployment/wisecow \
+            -n wisecow --timeout=180s
+
+      - name: Verify running pods
+        run: kubectl get pods -n wisecow
 
