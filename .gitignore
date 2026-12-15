@@ -1,0 +1,10 @@
+# TLS certificates and private keys
+*.pem
+*.key
+*.crt
+
+# macOS files
+.DS_Store
+
+# Temporary files
+response
