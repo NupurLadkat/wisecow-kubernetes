@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: wisecow
-          image: wisecow:1.0
-          imagePullPolicy: Never
+          image: nupur2906/wisecow:1.0
+          imagePullPolicy: Always
           ports:
             - containerPort: 4499
           securityContext:

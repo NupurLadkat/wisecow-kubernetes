@@ -1,0 +1,7 @@
+2026-12-15 21:55:29,499 - ERROR - DOWN - Application unavailable: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>
+2026-12-15 21:59:20,224 - ERROR - DOWN - HTTP Status Code: 502
+2026-12-15 22:00:52,445 - INFO - UP - HTTP Status Code: 200
+2026-12-15 22:01:18,798 - ERROR - DOWN - Application unavailable: <urlopen error [Errno 61] Connection refused>
+2026-12-15 22:05:19,034 - ERROR - DOWN - Application unavailable: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>
+2026-12-15 22:07:20,967 - INFO - UP - HTTP Status Code: 200
+2026-12-15 22:07:27,464 - INFO - UP - HTTP Status Code: 200
